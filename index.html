@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~*~ Hudson's Christmas List ~*~</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- string of blinking lights across the top -->
+  <ul class="lights" id="lights" aria-hidden="true"></ul>
+
+  <!-- falling snow gets injected here -->
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <marquee class="ticker" scrollamount="8">
+    ★ HO HO HO!!! ★ WELCOME 2 MY CHRISTMAS LIST ★ SANTA PLZ READ ★ I HAVE BEEN VERY GOOD THIS YEAR (MOSTLY) ★ CLICK THE GIFTS!!! ★ ❄ ❄ ❄
+  </marquee>
+
+  <header class="hero">
+    <!-- tree (left) -->
+    <svg class="tree" viewBox="0 0 120 160" aria-hidden="true">
+      <g class="tree-star">
+        <polygon points="60,2 66,18 83,18 69,28 74,44 60,34 46,44 51,28 37,18 54,18" fill="#ffe14d" stroke="#ff9d00" stroke-width="2"/>
+      </g>
+      <polygon points="60,30 95,75 25,75" fill="#1f9d3a" stroke="#0b5e1f" stroke-width="3"/>
+      <polygon points="60,55 105,110 15,110" fill="#22b043" stroke="#0b5e1f" stroke-width="3"/>
+      <polygon points="60,82 115,145 5,145" fill="#28c24c" stroke="#0b5e1f" stroke-width="3"/>
+      <rect x="50" y="145" width="20" height="14" fill="#7a3d12"/>
+      <circle class="orn o1" cx="48" cy="66" r="5"/>
+      <circle class="orn o2" cx="72" cy="70" r="5"/>
+      <circle class="orn o3" cx="40" cy="100" r="5"/>
+      <circle class="orn o1" cx="78" cy="98" r="5"/>
+      <circle class="orn o2" cx="60" cy="88" r="5"/>
+      <circle class="orn o3" cx="30" cy="135" r="5"/>
+      <circle class="orn o1" cx="60" cy="125" r="5"/>
+      <circle class="orn o2" cx="92" cy="136" r="5"/>
+    </svg>
+
+    <div class="title-wrap">
+      <h1 class="title">
+        <span>Hudson's</span> <span>Christmas</span> <span>List</span>
+      </h1>
+      <p class="subtitle">~*~ dear santa, here is what i want ~*~</p>
+      <div class="countdown" id="countdown">
+        <span class="blink">★</span> <span id="countdown-text">counting...</span> <span class="blink">★</span>
+      </div>
+    </div>
+
+    <!-- snowman (right) -->
+    <svg class="snowman" viewBox="0 0 120 160" aria-hidden="true">
+      <circle cx="60" cy="118" r="38" fill="#fff" stroke="#9bd3ff" stroke-width="3"/>
+      <circle cx="60" cy="68" r="27" fill="#fff" stroke="#9bd3ff" stroke-width="3"/>
+      <rect x="40" y="18" width="40" height="22" fill="#222"/>
+      <rect x="32" y="38" width="56" height="6" fill="#222"/>
+      <rect x="40" y="30" width="40" height="5" fill="#e3262f"/>
+      <circle cx="51" cy="62" r="3" fill="#222"/>
+      <circle cx="69" cy="62" r="3" fill="#222"/>
+      <polygon points="60,68 82,73 60,74" fill="#ff8a00"/>
+      <path d="M48 80 Q60 90 72 80" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M36 92 Q60 104 84 92 L86 100 Q60 112 34 100 Z" fill="#e3262f"/>
+      <rect x="70" y="98" width="10" height="26" fill="#e3262f" transform="rotate(-10 75 110)"/>
+      <circle cx="60" cy="108" r="3.5" fill="#222"/>
+      <circle cx="60" cy="122" r="3.5" fill="#222"/>
+      <circle cx="60" cy="136" r="3.5" fill="#222"/>
+      <g class="snowman-arm">
+        <line x1="86" y1="70" x2="112" y2="48" stroke="#7a3d12" stroke-width="4" stroke-linecap="round"/>
+        <line x1="106" y1="53" x2="114" y2="56" stroke="#7a3d12" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <line x1="34" y1="72" x2="10" y2="90" stroke="#7a3d12" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </header>
+
+  <div class="divider" aria-hidden="true">
+    <span>🎄</span><span>🎁</span><span>⛄</span><span>🦌</span><span>🍪</span><span>🔔</span><span>🎅</span><span>🍬</span><span>🎄</span>
+  </div>
+
+  <main>
+    <ol class="gift-list" id="gift-list"></ol>
+  </main>
+
+  <div class="divider" aria-hidden="true">
+    <span>❄</span><span>🎁</span><span>❄</span><span>🎁</span><span>❄</span><span>🎁</span><span>❄</span>
+  </div>
+
+  <footer class="footer">
+    <p class="footer-joke">
+      I have been <span class="rainbow">extremely good</span> this year.
+    </p>
+    <p class="footer-fine">*good is a relative term. please do not ask the elves for references.</p>
+    <p class="footer-coal"><span class="blink">⚠</span> NO COAL PLZ <span class="blink">⚠</span></p>
+  </footer>
+
+  <!-- Your list lives in items.js — edit that file to add stuff! -->
+  <script src="items.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

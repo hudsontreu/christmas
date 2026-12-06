@@ -1,0 +1,370 @@
+/* ========== BASE: tiled starry night, Comic Sans, no shame ========== */
+:root {
+  --red: #e3262f;
+  --green: #1f9d3a;
+  --gold: #ffe14d;
+  --night: #0a0f3c;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+  color: #fff;
+  overflow-x: hidden;
+  background-color: var(--night);
+  /* tiled background: little stars + snowflakes, old-school wallpaper style */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23ffffff' opacity='.55'%3E%3Ccircle cx='10' cy='12' r='1.2'/%3E%3Ccircle cx='55' cy='30' r='1'/%3E%3Ccircle cx='30' cy='65' r='1.4'/%3E%3Ccircle cx='70' cy='70' r='.8'/%3E%3C/g%3E%3Ctext x='38' y='16' font-size='12' fill='%23bfe6ff' opacity='.5'%3E%E2%9D%84%3C/text%3E%3Ctext x='4' y='48' font-size='9' fill='%23ffe14d' opacity='.6'%3E%E2%98%85%3C/text%3E%3C/svg%3E"),
+    radial-gradient(ellipse at top, #1c2a8a 0%, var(--night) 60%);
+  background-attachment: fixed;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%85%3C/text%3E%3C/svg%3E") 4 4, auto;
+}
+
+a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E") 8 8, pointer; }
+
+/* ========== CHRISTMAS LIGHTS ========== */
+.lights {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 6px;
+  display: flex;
+  justify-content: space-around;
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.lights::before { /* the wire */
+  content: "";
+  position: absolute;
+  top: 8px; left: 0; right: 0;
+  border-top: 3px solid #123;
+  border-radius: 50%;
+}
+.lights li {
+  position: relative;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 26px;
+  margin-top: 10px;
+  border-radius: 50%;
+  animation: flash 1s ease-in-out infinite alternate;
+}
+.lights li::before { /* socket */
+  content: "";
+  position: absolute;
+  top: -6px; left: 3px;
+  width: 8px; height: 8px;
+  background: #334;
+  border-radius: 2px;
+}
+.lights li:nth-child(4n+1) { --c: #ff3b3b; }
+.lights li:nth-child(4n+2) { --c: #39ff6a; animation-delay: .25s; }
+.lights li:nth-child(4n+3) { --c: #ffd700; animation-delay: .5s; }
+.lights li:nth-child(4n)   { --c: #3bc9ff; animation-delay: .75s; }
+.lights li { background: var(--c); box-shadow: 0 4px 20px 4px var(--c); }
+
+@keyframes flash {
+  from { opacity: 1; filter: brightness(1.3); }
+  to   { opacity: .3; box-shadow: none; filter: brightness(.6); }
+}
+
+/* ========== SNOW ========== */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.flake {
+  position: absolute;
+  top: -40px;
+  color: #fff;
+  text-shadow: 0 0 6px #bfe6ff;
+  animation: fall linear forwards;
+  will-change: transform;
+}
+@keyframes fall {
+  to { transform: translate(var(--drift), 110vh) rotate(720deg); }
+}
+
+/* ========== MARQUEE ========== */
+.ticker {
+  display: block;
+  background: repeating-linear-gradient(45deg, var(--red) 0 18px, #fff 18px 36px);
+  border-top: 4px ridge var(--gold);
+  border-bottom: 4px ridge var(--gold);
+  padding: 8px 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  color: var(--green);
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff;
+}
+
+/* ========== HERO ========== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 30px 16px 10px;
+  flex-wrap: wrap;
+}
+.tree, .snowman { width: 140px; height: auto; filter: drop-shadow(0 0 12px rgba(255,255,255,.35)); }
+.tree { animation: sway 3s ease-in-out infinite; transform-origin: bottom center; }
+.snowman { animation: bounce 1.2s ease-in-out infinite; }
+
+.tree-star { transform-origin: 60px 25px; animation: spin 4s linear infinite; }
+.orn { animation: twinkle 0.9s steps(2) infinite; }
+.o1 { fill: #ff3b3b; }
+.o2 { fill: #ffd700; animation-delay: .3s; }
+.o3 { fill: #3bc9ff; animation-delay: .6s; }
+.snowman-arm { transform-origin: 86px 70px; animation: wave .6s ease-in-out infinite alternate; }
+
+@keyframes sway   { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+@keyframes twinkle { 50% { fill: #fff; } }
+@keyframes wave   { from { transform: rotate(-15deg); } to { transform: rotate(20deg); } }
+
+.title-wrap { text-align: center; }
+
+.title {
+  margin: 0;
+  font-family: "Mountains of Christmas", "Comic Sans MS", cursive;
+  font-size: clamp(48px, 9vw, 110px);
+  line-height: 1;
+  letter-spacing: 2px;
+}
+.title span {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff3b3b, #ffd700, #39ff6a, #3bc9ff, #ff6bf0, #ff3b3b);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(3px 3px 0 #000) drop-shadow(0 0 10px rgba(255,255,255,.5));
+  animation: rainbow 3s linear infinite, wobble 2s ease-in-out infinite;
+}
+.title span:nth-child(2) { animation-delay: -.6s, -.4s; }
+.title span:nth-child(3) { animation-delay: -1.2s, -.8s; }
+
+@keyframes rainbow { to { background-position: 300% 0; } }
+@keyframes wobble {
+  0%,100% { transform: rotate(-3deg) translateY(0); }
+  50%     { transform: rotate(3deg) translateY(-8px); }
+}
+
+.subtitle {
+  font-size: 20px;
+  margin: 10px 0;
+  color: #bfe6ff;
+  text-shadow: 2px 2px 0 var(--red);
+}
+
+.countdown {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gold);
+  background: #000;
+  border: 4px inset #888;
+  padding: 10px 14px;
+}
+
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { visibility: hidden; } }
+
+/* ========== DIVIDER ========== */
+.divider {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 30px;
+  margin: 24px 0;
+}
+.divider span { display: inline-block; animation: hop 1s ease-in-out infinite; }
+.divider span:nth-child(odd) { animation-delay: .5s; }
+@keyframes hop { 50% { transform: translateY(-12px) rotate(15deg); } }
+
+/* ========== GIFT LIST ========== */
+main { padding: 0 16px; }
+
+.gift-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+
+.gift {
+  position: relative;
+  background: #fff;
+  color: #222;
+  border: 6px solid;
+  border-image: repeating-linear-gradient(45deg, var(--red) 0 10px, #fff 10px 20px, var(--green) 20px 30px, #fff 30px 40px) 6;
+  box-shadow: 8px 8px 0 #000, 0 0 30px rgba(255, 225, 77, .4);
+  padding: 16px 16px 20px;
+  text-align: center;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .25s cubic-bezier(.3, 1.8, .5, 1);
+  animation: drop-in .8s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
+.gift:hover {
+  transform: rotate(0deg) scale(1.06);
+  animation: jiggle .35s ease-in-out infinite;
+}
+@keyframes drop-in {
+  from { transform: translateY(-120vh) rotate(-40deg); opacity: 0; }
+}
+@keyframes jiggle {
+  0%,100% { transform: scale(1.06) rotate(-2deg); }
+  50%     { transform: scale(1.06) rotate(2deg); }
+}
+
+.gift-number {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: #fff;
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 #000;
+  z-index: 2;
+}
+
+.starburst {
+  position: absolute;
+  top: -26px;
+  right: -26px;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: var(--red);
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  clip-path: polygon(50% 0, 61% 18%, 82% 10%, 80% 32%, 100% 40%, 86% 56%, 98% 76%, 76% 78%, 70% 100%, 52% 86%, 32% 100%, 26% 78%, 4% 78%, 14% 58%, 0 40%, 20% 32%, 18% 10%, 39% 18%);
+  animation: spin 6s linear infinite, pulse .8s ease-in-out infinite alternate;
+  z-index: 2;
+}
+@keyframes pulse { to { scale: 1.15; } }
+
+.gift-image {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 30%, #fff 0 2px, transparent 3px) 0 0 / 22px 22px,
+    #e9f6ff;
+  border: 3px inset #ccc;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.gift-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .3s;
+}
+.gift:hover .gift-image img { transform: scale(1.08) rotate(-2deg); }
+.gift-image .fallback { font-size: 90px; animation: bounce 1s ease-in-out infinite; }
+
+.gift-name {
+  font-size: 22px;
+  margin: 0 0 14px;
+  color: var(--green);
+  text-shadow: 1px 1px 0 var(--gold);
+}
+
+.get-it {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(#ff5a5a, var(--red) 60%, #a80f17);
+  border: 4px outset #ff8a8a;
+  padding: 12px 16px;
+  text-shadow: 2px 2px 0 #000;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+.get-it:hover { border-style: inset; background: linear-gradient(var(--green), #0b5e1f); }
+.get-it:active { transform: translateY(2px); }
+@keyframes glow {
+  from { box-shadow: 0 0 4px var(--gold); }
+  to   { box-shadow: 0 0 22px 6px var(--gold); }
+}
+
+.empty {
+  text-align: center;
+  font-size: 22px;
+  grid-column: 1 / -1;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  text-align: center;
+  padding: 10px 16px 60px;
+}
+.footer-joke {
+  font-size: clamp(20px, 3.5vw, 30px);
+  margin: 0 0 8px;
+  text-shadow: 2px 2px 0 var(--red);
+}
+.footer-fine { font-size: 13px; opacity: .75; margin: 0 0 18px; font-style: italic; }
+.footer-coal {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  color: var(--gold);
+  background: #000;
+  border: 4px outset #666;
+  padding: 10px 14px;
+  margin: 0;
+  animation: wobble 1.5s ease-in-out infinite;
+}
+.rainbow {
+  background: linear-gradient(90deg, #ff3b3b, #ffd700, #39ff6a, #3bc9ff, #ff6bf0, #ff3b3b);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  animation: rainbow 2s linear infinite;
+}
+
+/* ========== CURSOR SPARKLE TRAIL ========== */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  font-size: 16px;
+  animation: sparkle-fade .9s ease-out forwards;
+}
+@keyframes sparkle-fade {
+  to { transform: translate(var(--dx), 40px) scale(.2) rotate(180deg); opacity: 0; }
+}
+
+/* be kind to people who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .snow { display: none; }
+}
+
+@media (max-width: 600px) {
+  .tree, .snowman { width: 90px; }
+  .ticker { font-size: 11px; }
+}
