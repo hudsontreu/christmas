@@ -29,6 +29,11 @@ window.CHRISTMAS_LIST = [
     image: "images/airpods-pro-3.png",
   },
   {
+    name: "Designing the Computational Image, Imagining Computational Design",
+    url: "https://appliedresearchanddesign.com/product/designing-the-computational-image-imagining-computational-design",
+    image: "images/designing-the-computational-image.jpg",
+  },
+  {
     name: "AOZBZ Portable Document Scanner",
     url: "https://www.amazon.com/dp/B073119ZSJ?th=1",
     image: "images/handheld-document-scanner.jpg",
