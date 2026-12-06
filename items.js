@@ -14,6 +14,11 @@
 
 window.CHRISTMAS_LIST = [
   {
+    name: "New Conditions Vol. 1 (book by FIELD) – Pre-order",
+    url: "https://new-conditions.io/",
+    image: "images/new-conditions-vol-1.png",
+  },
+  {
     name: "Art and Visual Perception",
     url: "https://www.amazon.com/dp/0520243838?plpRedirect=mhFallback&ref=clp_cat_related_p_3",
     image: "images/art-and-visual-perception.jpg",
@@ -22,11 +27,6 @@ window.CHRISTMAS_LIST = [
     name: "AirPods Pro 3",
     url: "https://www.apple.com/airpods-pro/?afid=p240%7Cgo~cmp-21671577994~adg-184062515686~ad-774428579930_kwd-832987031934~dev-c~ext-~prd-~mca-~nt-search&cid=aos-us-kwgo-txt-airpods--marcom-handover-101725-",
     image: "images/airpods-pro-3.png",
-  },
-  {
-    name: "Sony RX100 VII",
-    url: "https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dscrx100m7-b",
-    image: "images/sony-rx100-vii.jpg",
   },
   {
     name: "AOZBZ Portable Document Scanner",
@@ -39,8 +39,8 @@ window.CHRISTMAS_LIST = [
     image: "images/digital-art.jpg",
   },
   {
-    name: "New Conditions Vol. 1 (book by FIELD) – Pre-order",
-    url: "https://new-conditions.io/",
-    image: "images/new-conditions-vol-1.png",
+    name: "Sony RX100 VII",
+    url: "https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dscrx100m7-b",
+    image: "images/sony-rx100-vii.jpg",
   },
 ];
