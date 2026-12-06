@@ -14,11 +14,6 @@
 
 window.CHRISTMAS_LIST = [
   {
-    name: "New Conditions Vol. 1 (book by FIELD) – Pre-order",
-    url: "https://new-conditions.io/",
-    image: "images/new-conditions-vol-1.png",
-  },
-  {
     name: "Art and Visual Perception",
     url: "https://www.amazon.com/dp/0520243838?plpRedirect=mhFallback&ref=clp_cat_related_p_3",
     image: "images/art-and-visual-perception.jpg",
