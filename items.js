@@ -14,9 +14,9 @@
 
 window.CHRISTMAS_LIST = [
   {
-    name: "Art and Visual Perception",
-    url: "https://www.amazon.com/dp/0520243838?plpRedirect=mhFallback&ref=clp_cat_related_p_3",
-    image: "images/art-and-visual-perception.jpg",
+    name: "Designing the Computational Image, Imagining Computational Design",
+    url: "https://appliedresearchanddesign.com/product/designing-the-computational-image-imagining-computational-design",
+    image: "images/designing-the-computational-image.jpg",
   },
   {
     name: "AirPods Pro 3",
@@ -24,9 +24,9 @@ window.CHRISTMAS_LIST = [
     image: "images/airpods-pro-3.png",
   },
   {
-    name: "Designing the Computational Image, Imagining Computational Design",
-    url: "https://appliedresearchanddesign.com/product/designing-the-computational-image-imagining-computational-design",
-    image: "images/designing-the-computational-image.jpg",
+    name: "Art and Visual Perception",
+    url: "https://www.amazon.com/dp/0520243838?plpRedirect=mhFallback&ref=clp_cat_related_p_3",
+    image: "images/art-and-visual-perception.jpg",
   },
   {
     name: "AOZBZ Portable Document Scanner",
