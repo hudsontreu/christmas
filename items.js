@@ -43,4 +43,9 @@ window.CHRISTMAS_LIST = [
     url: "https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dscrx100m7-b",
     image: "images/sony-rx100-vii.jpg",
   },
+  {
+    name: "ADAM Audio A4V Studio Monitors (Pair)",
+    url: "https://www.sweetwater.com/store/detail/A4VPair--adam-audio-a4v-4-inch-powered-studio-monitor-pair",
+    image: "images/adam-audio-a4v.jpg",
+  },
 ];
