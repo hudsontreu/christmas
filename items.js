@@ -15,7 +15,7 @@
 window.CHRISTMAS_LIST = [
   {
     name: "Designing the Computational Image, Imagining Computational Design",
-    url: "https://appliedresearchanddesign.com/product/designing-the-computational-image-imagining-computational-design",
+    url: "https://www.amazon.com/dp/1954081340",
     image: "images/designing-the-computational-image.jpg",
   },
   {
